@@ -10,6 +10,8 @@ public class Main {
         System.out.println(miString);
         System.out.println(greeter.sumTwoNumbers());
         System.out.println(simpleMathDemo.calculateResult());
+        simpleMathDemo.printMultiplication();
+        simpleMathDemo.loop50Times();
         System.out.println();
     }
 }
