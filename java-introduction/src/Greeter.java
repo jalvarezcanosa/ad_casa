@@ -6,4 +6,21 @@ public class Greeter {
     public String byeWorld(){
         return "Bye!";
     }
+
+    private int firstNumber() {
+        return 42;
+    }
+
+    private int secondNumber(){
+        return 35;
+    }
+
+    public int sumTwoNumbers() {
+        int first = this.firstNumber();
+        int second = this.secondNumber();
+        return first + second;
+    }
+
+
+
 }
