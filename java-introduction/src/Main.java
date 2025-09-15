@@ -15,6 +15,6 @@ public class Main {
         System.out.println();
         SimpleMathDemo demo = new SimpleMathDemo();
         demo.printNumber(10);
-
+        demo.printProduct(400, 2);
     }
 }
