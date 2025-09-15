@@ -1,0 +1,17 @@
+<component name="libraryTable">
+  <library name="lib">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/java-introduction/lib/hamcrest-core-1.3-javadoc.jar!/" />
+      <root url="jar://$PROJECT_DIR$/java-introduction/lib/hamcrest-core-1.3.jar!/" />
+      <root url="jar://$PROJECT_DIR$/java-introduction/lib/junit-4.11-sources.jar!/" />
+      <root url="jar://$PROJECT_DIR$/java-introduction/lib/json-20220320-javadoc.jar!/" />
+      <root url="jar://$PROJECT_DIR$/java-introduction/lib/junit-4.11.jar!/" />
+      <root url="jar://$PROJECT_DIR$/java-introduction/lib/junit-4.11-javadoc.jar!/" />
+      <root url="jar://$PROJECT_DIR$/java-introduction/lib/hamcrest-core-1.3-sources.jar!/" />
+      <root url="jar://$PROJECT_DIR$/java-introduction/lib/json-20220320.jar!/" />
+      <root url="jar://$PROJECT_DIR$/java-introduction/lib/json-20220320-sources.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>
