@@ -21,6 +21,4 @@ public class Greeter {
         return first + second;
     }
 
-
-
 }

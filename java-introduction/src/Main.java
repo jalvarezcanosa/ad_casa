@@ -13,5 +13,8 @@ public class Main {
         simpleMathDemo.printMultiplication();
         simpleMathDemo.loop50Times();
         System.out.println();
+        SimpleMathDemo demo = new SimpleMathDemo();
+        demo.printNumber(10);
+
     }
 }
