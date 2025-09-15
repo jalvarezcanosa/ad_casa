@@ -3,4 +3,7 @@ public class Greeter {
         System.out.println("Hello world!");
     }
 
+    public String byeWorld(){
+        return "Bye!";
+    }
 }

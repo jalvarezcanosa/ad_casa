@@ -4,5 +4,7 @@ public class Main {
         Dog dog = new Dog();
         greeter.sayHello();
         dog.bark();
+        String miString = greeter.byeWorld();
+        System.out.println(miString);
     }
 }
