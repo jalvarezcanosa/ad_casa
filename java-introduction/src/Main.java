@@ -20,5 +20,7 @@ public class Main {
         System.out.println("The smallest number is "+ demo.getTheSmallerValue(30,50,70,40));
         System.out.println(demo.randomNumberBetween(1, 10));
         Person person = new Person("Juan");
+        System.out.println(person.greeting());
+
     }
 }

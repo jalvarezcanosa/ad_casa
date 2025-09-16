@@ -5,4 +5,13 @@ public class Person {
         this.name = name;
         System.out.println(name + " acaba de ser instanciado");
     }
+
+    public String getName() {
+        return this.name;
+    }
+
+    public String greeting() {
+        return "Bienvenido/a, " + this.name;
+    }
+
 }
