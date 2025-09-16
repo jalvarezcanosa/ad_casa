@@ -17,5 +17,6 @@ public class Main {
         demo.printProduct("hola", 2, 5);
         System.out.println("The biggest number is "+ demo.getTheBiggerNumber(30,50,70));
         System.out.println("The smallest number is "+ demo.getTheSmallerValue(30,50,70,40));
+        System.out.println(demo.randomNumberBetween(1, 10));
     }
 }

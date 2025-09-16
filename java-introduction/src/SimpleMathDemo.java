@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+
 public class SimpleMathDemo {
 
     private int firstNumber(){
@@ -75,6 +77,18 @@ public class SimpleMathDemo {
 
         return smallerNum;
 
+    }
+
+    public int randomNumberBetween(int min, int max){
+        ArrayList<Integer> lista = new ArrayList<>();
+
+        for (int i = min; i < max; i++){
+            lista.add(i);
+        }
+
+        int randomNumber = (int) (Math.random() * lista.size());
+
+        return lista.get(randomNumber);
     }
 
 }
