@@ -21,6 +21,8 @@ public class Main {
         System.out.println(demo.randomNumberBetween(1, 10));
         Person person = new Person("Juan");
         System.out.println(person.greeting());
+        Coin coin = new Coin(1);
+        System.out.println(coin.flip());
 
     }
 }
