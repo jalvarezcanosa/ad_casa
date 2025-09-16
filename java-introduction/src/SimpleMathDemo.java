@@ -49,4 +49,16 @@ public class SimpleMathDemo {
         System.out.println(num1 * num2);
     }
 
+    public int getTheBiggerNumber(int num1, int num2, int num3){
+        int biggerNum = num1;
+        if (num2 > biggerNum){
+            biggerNum = num2;
+        }
+        if (num3 > biggerNum) {
+            biggerNum = num3;
+        }
+
+        return biggerNum;
+    }
+
 }
