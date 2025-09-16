@@ -16,5 +16,6 @@ public class Main {
         SimpleMathDemo demo = new SimpleMathDemo();
         demo.printNumber(10);
         demo.printProduct(400, 2);
+        demo.printProduct("hola", 2, 5);
     }
 }

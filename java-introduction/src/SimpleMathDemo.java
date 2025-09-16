@@ -39,8 +39,14 @@ public class SimpleMathDemo {
         System.out.println(nombreArbitrario);
     }
 
-    public void printProduct(int number1, int number2){
-        System.out.println(number1 * number2);
+    public void printProduct(int num1, int num2){
+        System.out.println(num1 * num2);
+    }
+
+    public void printProduct(String var, int num1, int num2){
+        System.out.println("Un saludo," + " " + var);
+        System.out.println("Este es el producto de tus dos valores:");
+        System.out.println(num1 * num2);
     }
 
 }
