@@ -61,4 +61,20 @@ public class SimpleMathDemo {
         return biggerNum;
     }
 
+    public int getTheSmallerValue(int num1, int num2, int num3, int num4){
+        int smallerNum = num1;
+        if (num2 < smallerNum) {
+            smallerNum = num2;
+        }
+        if (num3 < smallerNum) {
+            smallerNum = num3;
+        }
+        if (num4 < smallerNum) {
+            smallerNum = num4;
+        }
+
+        return smallerNum;
+
+    }
+
 }
