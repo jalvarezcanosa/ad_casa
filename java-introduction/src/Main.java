@@ -31,5 +31,8 @@ public class Main {
         travelStops.printSecondStop();
         travelStops.printThirdStop();
         travelStops.showEveryStop();
+        travelStops.printFirstStop();
+        travelStops.modifyStop(0, "Finisterre");
+        travelStops.printFirstStop();
     }
 }

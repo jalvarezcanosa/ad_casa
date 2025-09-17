@@ -32,4 +32,8 @@ public class TravelStops {
         }
     }
 
+    public void modifyStop(int i, String nuevo) {
+        this.stops[i]= nuevo;
+    }
+
 }
