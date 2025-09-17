@@ -26,5 +26,10 @@ public class TravelStops {
         System.out.println(this.stops[position]);
     }
 
+    public void showEveryStop(){
+        for (int i = 0; i < this.stops.length; i++){
+            System.out.println(this.stops[i]);
+        }
+    }
 
 }
