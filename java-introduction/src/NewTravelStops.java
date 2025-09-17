@@ -20,4 +20,10 @@ public class NewTravelStops {
     public void addStop(String newValue){
         this.newStops.add(newValue);
     }
+
+    public void showAllStops(){
+        for(String newStop : newStops){
+            System.out.println(newStop);
+        }
+    }
 }
