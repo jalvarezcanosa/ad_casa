@@ -26,13 +26,19 @@ public class Main {
         Mouse mouse = new Mouse(false);
         mouse.clickLeft();
         mouse.clickRightButton();
-        TravelStops travelStops = new TravelStops();
-        travelStops.printFirstStop();
-        travelStops.printSecondStop();
-        travelStops.printThirdStop();
-        travelStops.showEveryStop();
-        travelStops.printFirstStop();
-        travelStops.modifyStop(0, "Finisterre");
-        travelStops.printFirstStop();
+//        TravelStops travelStops = new TravelStops();
+//        travelStops.printFirstStop();
+//        travelStops.printSecondStop();
+//        travelStops.printThirdStop();
+//        travelStops.showEveryStop();
+//        travelStops.printFirstStop();
+//        travelStops.modifyStop(0, "Finisterre");
+//        travelStops.printFirstStop();
+        NewTravelStops newTravelStops = new NewTravelStops();
+        newTravelStops.printStop(0);
+        newTravelStops.addStop("Netherlands");
+        newTravelStops.modifyStop(0, "San Francisco");
+        newTravelStops.printStop(0);
+        newTravelStops.printStop(3);
     }
 }
