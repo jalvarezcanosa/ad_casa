@@ -23,6 +23,9 @@ public class Main {
         System.out.println(person.greeting());
         Coin coin = new Coin(1);
         System.out.println(coin.flip());
+        Mouse mouse = new Mouse(false);
+        mouse.clickLeft();
+        mouse.clickRightButton();
 
     }
 }
