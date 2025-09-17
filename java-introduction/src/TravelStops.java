@@ -22,4 +22,9 @@ public class TravelStops {
         System.out.println(this.stops[2]);
     }
 
+    public void printStop(int position) {
+        System.out.println(this.stops[position]);
+    }
+
+
 }

@@ -30,6 +30,5 @@ public class Main {
         travelStops.printFirstStop();
         travelStops.printSecondStop();
         travelStops.printThirdStop();
-
     }
 }
