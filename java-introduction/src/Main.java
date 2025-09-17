@@ -26,6 +26,10 @@ public class Main {
         Mouse mouse = new Mouse(false);
         mouse.clickLeft();
         mouse.clickRightButton();
+        TravelStops travelStops = new TravelStops();
+        travelStops.printFirstStop();
+        travelStops.printSecondStop();
+        travelStops.printThirdStop();
 
     }
 }
