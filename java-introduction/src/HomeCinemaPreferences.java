@@ -1,11 +1,13 @@
 import org.json.JSONObject;
+import org.json.JSONTokener;
 
 import java.io.*;
 
 public class HomeCinemaPreferences {
     private String username;
     private boolean darkModePreferred;
-    JSONObject jsonObject = new JSONObject();
+
+
 
     public String getUsername() {
         return username;
@@ -41,23 +43,9 @@ public class HomeCinemaPreferences {
 
     }
 
+    @Deprecated
     public HomeCinemaPreferences() {
-        String file ="assets/cinemaPrefs.txt";
-
-        try {
-            FileReader reader = new FileReader(file);
-            BufferedReader bufferedReader = new BufferedReader(reader);
-            String newLine = null;
-            do {
-                newLine = bufferedReader.readLine();
-                System.out.println(newLine);
-                parseLine(newLine);
-            } while (newLine != null);
-            reader.close();
-
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+        initializeFromTXT();
     }
 
     public void save() {
@@ -84,6 +72,7 @@ public class HomeCinemaPreferences {
     }
 
     public void saveExampleJSON() throws IOException {
+        JSONObject jsonObject = new JSONObject();
         jsonObject.put("name", "Pepe Depura");
         jsonObject.put("isLearning", true);
 
@@ -95,6 +84,7 @@ public class HomeCinemaPreferences {
     }
 
     public void writeJSON() throws IOException {
+        JSONObject jsonObject = new JSONObject();
         jsonObject.put("username", this.username);
         jsonObject.put("prefersDarkMode", this.darkModePreferred);
 
@@ -102,6 +92,46 @@ public class HomeCinemaPreferences {
         jsonObject.write(writer, 2, 0);
         writer.flush();
         writer.close();
+    }
+
+    private void initializeFromJSON() {
+        try {
+            JSONTokener tokener = new JSONTokener(new FileReader("assets\\cinemaPrefs.json"));
+            JSONObject jsonObject = new JSONObject(tokener);
+            String fileUsername = jsonObject.getString("username");
+            boolean fileDarkMode = jsonObject.getBoolean("prefersDarkMode");
+            this.username = fileUsername;
+            this.darkModePreferred = fileDarkMode;
+        } catch (FileNotFoundException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private void initializeFromTXT() {
+        String file ="assets/cinemaPrefs.txt";
+
+        try {
+            FileReader reader = new FileReader(file);
+            BufferedReader bufferedReader = new BufferedReader(reader);
+            String newLine = null;
+            do {
+                newLine = bufferedReader.readLine();
+                System.out.println(newLine);
+                parseLine(newLine);
+            } while (newLine != null);
+            reader.close();
+
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public HomeCinemaPreferences(boolean readJSON) {
+        if (readJSON) {
+            initializeFromJSON();
+        } else {
+            initializeFromTXT();
+        }
     }
 
 }
