@@ -1,7 +1,4 @@
-import java.io.BufferedReader;
-import java.io.FileNotFoundException;
-import java.io.FileReader;
-import java.io.IOException;
+import java.io.*;
 
 public class HomeCinemaPreferences {
     private String username;
@@ -13,6 +10,14 @@ public class HomeCinemaPreferences {
 
     public boolean isDarkModePreferred() {
         return darkModePreferred;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public void setDarkModePreferred(boolean darkModePreferred) {
+        this.darkModePreferred = darkModePreferred;
     }
 
     private void parseLine(String line) {
@@ -51,4 +56,28 @@ public class HomeCinemaPreferences {
             throw new RuntimeException(e);
         }
     }
+
+    public void save() {
+        String file ="assets\\cinemaPrefs.txt";
+        try {
+            FileWriter fileWriter = new FileWriter(file);
+            BufferedWriter bufferedWriter = new BufferedWriter(fileWriter);
+
+            bufferedWriter.write("username=");
+            bufferedWriter.write(this.username);
+            bufferedWriter.newLine();
+
+            if (this.darkModePreferred) {
+                bufferedWriter.write("prefersDarkMode=true");
+            } else {
+                bufferedWriter.write("prefersDarkMode=false");
+            }
+            bufferedWriter.newLine();
+            bufferedWriter.flush();
+            fileWriter.close();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
 }
