@@ -41,5 +41,6 @@ public class Main {
         newTravelStops.printStop(0);
         newTravelStops.printStop(3);
         newTravelStops.showAllStops();
+        HomeCinemaPreferences prefs = new HomeCinemaPreferences();
     }
 }
