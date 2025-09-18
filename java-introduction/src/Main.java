@@ -42,5 +42,7 @@ public class Main {
         newTravelStops.printStop(3);
         newTravelStops.showAllStops();
         HomeCinemaPreferences prefs = new HomeCinemaPreferences();
+        System.out.println(prefs.getUsername());
+        System.out.println(prefs.isDarkModePreferred());
     }
 }
