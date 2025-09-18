@@ -1,8 +1,11 @@
+import org.json.JSONObject;
+
 import java.io.*;
 
 public class HomeCinemaPreferences {
     private String username;
     private boolean darkModePreferred;
+    JSONObject jsonObject = new JSONObject();
 
     public String getUsername() {
         return username;
@@ -78,6 +81,27 @@ public class HomeCinemaPreferences {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public void saveExampleJSON() throws IOException {
+        jsonObject.put("name", "Pepe Depura");
+        jsonObject.put("isLearning", true);
+
+        FileWriter writer = new FileWriter("assets\\example.json");
+        jsonObject.write(writer, 2, 0);
+        writer.flush();
+        writer.close();
+
+    }
+
+    public void writeJSON() throws IOException {
+        jsonObject.put("username", this.username);
+        jsonObject.put("prefersDarkMode", this.darkModePreferred);
+
+        FileWriter writer = new FileWriter("assets\\cinemaPrefs.json");
+        jsonObject.write(writer, 2, 0);
+        writer.flush();
+        writer.close();
     }
 
 }
