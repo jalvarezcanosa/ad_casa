@@ -1,5 +1,8 @@
+import javax.xml.parsers.ParserConfigurationException;
+import javax.xml.transform.TransformerException;
+
 public class Main {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws ParserConfigurationException, TransformerException {
         Greeter greeter = new Greeter();
         Dog dog = new Dog();
         SimpleMathDemo demo = new SimpleMathDemo();
@@ -44,5 +47,7 @@ public class Main {
         HomeCinemaPreferences prefs = new HomeCinemaPreferences();
         System.out.println(prefs.getUsername());
         System.out.println(prefs.isDarkModePreferred());
+        prefs.saveExampleXML();
+
     }
 }
