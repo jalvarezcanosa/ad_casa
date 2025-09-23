@@ -31,10 +31,10 @@ public class CardDistributer {
         this.players = players;
         this.cards = cards;
 
-        if (players < 0 || players > 3){
+        if (players <= 0 || players > 3){
             throw new RuntimeException();
         }
-        if (cards < 0 || cards > 10){
+        if (cards <= 0 || cards > 10){
             throw new RuntimeException();
         }
 

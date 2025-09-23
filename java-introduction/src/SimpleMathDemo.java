@@ -80,6 +80,11 @@ public class SimpleMathDemo {
     }
 
     public int randomNumberBetween(int min, int max){
+
+        if(min >= max){
+            return 0;
+        }
+
         ArrayList<Integer> lista = new ArrayList<>();
 
         for (int i = min; i < max; i++){
