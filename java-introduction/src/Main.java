@@ -1,8 +1,9 @@
 import javax.xml.parsers.ParserConfigurationException;
 import javax.xml.transform.TransformerException;
+import java.io.IOException;
 
 public class Main {
-    public static void main(String[] args) throws ParserConfigurationException, TransformerException {
+    public static void main(String[] args) throws ParserConfigurationException, TransformerException, IOException {
         Greeter greeter = new Greeter();
         Dog dog = new Dog();
         SimpleMathDemo demo = new SimpleMathDemo();
@@ -48,6 +49,7 @@ public class Main {
         System.out.println(prefs.getUsername());
         System.out.println(prefs.isDarkModePreferred());
         prefs.saveExampleXML();
-
+        CardDistributer cardDistributer = new CardDistributer((short) 2, (short) 6);
+        cardDistributer.generateJSON();
     }
 }
