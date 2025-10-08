@@ -4,6 +4,7 @@ import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
 
 public class MoviesDataProvider {
 
@@ -27,6 +28,29 @@ public class MoviesDataProvider {
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public ArrayList<String> getTwoColumns(){
+        ArrayList<String> finalResult = new ArrayList<>();
+        String connectionStr = "jdbc:sqlite:db/sqlite3/movies.db";
+        try{
+            Connection conn = DriverManager.getConnection(connectionStr);
+
+            Statement statement = conn.createStatement();
+            ResultSet result = statement.executeQuery("SELECT title, genre FROM TMovies");
+
+            while(result.next()) {
+                String firstColumnValue = result.getString(1);
+                String secondColumValue = result.getString(2);
+                String concatenated = firstColumnValue + ", " + secondColumValue;
+                finalResult.add(concatenated);
+            }
+
+            conn.close();
+        }catch (SQLException e) {
+            throw new RuntimeException();
+        }
+        return finalResult;
     }
 }
 
