@@ -89,7 +89,7 @@ public class MoviesDataProvider {
                 String firstColumnValue = result.getString(1);
                 String secondColumnValue = result.getString(2);
                 String thirdColumnValue = result.getString(3);
-                String concatenated = firstColumnValue + " - " + secondColumnValue + " - " + thirdColumnValue;
+                String concatenated = firstColumnValue + "-" + secondColumnValue + "-" + thirdColumnValue;
                 finalResult.add(concatenated);
             }
 
@@ -134,6 +134,29 @@ public class MoviesDataProvider {
             while(result.next()){
                 String columnValue = result.getString(1);
                 finalResult.add(columnValue);
+            }
+
+        }catch (SQLException e){
+            throw new RuntimeException();
+        }
+
+        return finalResult;
+    }
+
+    public ArrayList<String> getResultIssue9() {
+        ArrayList<String> finalResult = new ArrayList<>();
+        String connectionStr = "jdbc:sqlite:db/sqlite3/movies.db";
+
+        try{
+            Connection conn = DriverManager.getConnection(connectionStr);
+            Statement statement = conn.createStatement();
+            ResultSet result = statement.executeQuery("Select id, title from TMovies where year>1986 or duration<151");
+
+            while(result.next()){
+                String firstColumnValue = result.getString(1);
+                String secondColumnValue = result.getString(2);
+                String concatenated = firstColumnValue + "-" + secondColumnValue;
+                finalResult.add(concatenated);
             }
 
         }catch (SQLException e){

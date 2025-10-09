@@ -20,5 +20,9 @@ public class Main {
         for (String arrayGenreId5 : provider.getResultIssue8()) {
             System.out.println(arrayGenreId5);
         }
+        System.out.println("=================================================");
+        for (String lineOfMyArray : provider.getResultIssue9()) {
+            System.out.println(lineOfMyArray);
+        }
     }
 }
