@@ -1,5 +1,6 @@
 import javax.xml.transform.Result;
 import java.sql.Connection;
+import java.sql.Driver;
 import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -49,6 +50,27 @@ public class MoviesDataProvider {
             conn.close();
         }catch (SQLException e) {
             throw new RuntimeException();
+        }
+        return finalResult;
+    }
+
+    public ArrayList<String> getColumnUsingWhere() {
+        ArrayList<String> finalResult = new ArrayList<>();
+        String connectionStr = "jdbc:sqlite:db/sqlite3/movies.db";
+        try{
+            Connection conn = DriverManager.getConnection(connectionStr);
+
+            Statement statement = conn.createStatement();
+            ResultSet result = statement.executeQuery("SELECT title from TMovies where year>1990");
+
+            while(result.next()) {
+                String columnValue = result.getString(1);
+                finalResult.add(columnValue);
+            }
+
+            conn.close();
+        }catch (SQLException e){
+            throw  new RuntimeException();
         }
         return finalResult;
     }

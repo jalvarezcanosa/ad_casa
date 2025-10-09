@@ -4,5 +4,8 @@ public class Main {
         for (String lineOfMyArray : provider.getTwoColumns()) {
             System.out.println(lineOfMyArray);
         }
+        for (String lineOfMyArray : provider.getColumnUsingWhere()) {
+            System.out.println(lineOfMyArray);
+        }
     }
 }
