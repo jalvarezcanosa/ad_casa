@@ -74,6 +74,32 @@ public class MoviesDataProvider {
         }
         return finalResult;
     }
+
+    public ArrayList<String> getResultsIssue6() {
+        ArrayList<String> finalResult = new ArrayList<>();
+        String connectionStr = "jdbc:sqlite:db/sqlite3/movies.db";
+
+        try{
+            Connection conn = DriverManager.getConnection(connectionStr);
+
+            Statement statement = conn.createStatement();
+            ResultSet result = statement.executeQuery("SELECT title, year, duration from TMovies where countryIso3166=\"US\"");
+
+            while(result.next()){
+                String firstColumnValue = result.getString(1);
+                String secondColumnValue = result.getString(2);
+                String thirdColumnValue = result.getString(3);
+                String concatenated = firstColumnValue + " - " + secondColumnValue + " - " + thirdColumnValue;
+                finalResult.add(concatenated);
+            }
+
+            conn.close();
+        }catch (SQLException e){
+            throw new RuntimeException();
+        }
+
+        return finalResult;
+    }
 }
 
 
