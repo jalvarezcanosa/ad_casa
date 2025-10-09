@@ -24,5 +24,9 @@ public class Main {
         for (String lineOfMyArray : provider.getResultIssue9()) {
             System.out.println(lineOfMyArray);
         }
+        System.out.println("=================================================");
+        for (String lineOfMyArray : provider.getResultIssue10()) {
+            System.out.println(lineOfMyArray);
+        }
     }
 }

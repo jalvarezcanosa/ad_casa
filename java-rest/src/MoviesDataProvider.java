@@ -165,6 +165,29 @@ public class MoviesDataProvider {
 
         return finalResult;
     }
+
+    public ArrayList<String> getResultIssue10() {
+        ArrayList<String> finalResult = new ArrayList<>();
+        String connectionStr = "jdbc:sqlite:db/sqlite3/movies.db";
+
+        try{
+            Connection conn = DriverManager.getConnection(connectionStr);
+            Statement statement = conn.createStatement();
+            ResultSet result = statement.executeQuery("Select id, title from TMovies where year>1986 and duration<151");
+
+            while(result.next()){
+                String firstColumnValue = result.getString(1);
+                String secondColumnValue = result.getString(2);
+                String concatenated = firstColumnValue + "-" + secondColumnValue;
+                finalResult.add(concatenated);
+            }
+
+        }catch (SQLException e){
+            throw new RuntimeException();
+        }
+
+        return finalResult;
+    }
 }
 
 
