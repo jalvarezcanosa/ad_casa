@@ -16,5 +16,9 @@ public class Main {
         for (String arrayId5 : provider.getResultIssue7()) {
             System.out.println(arrayId5);
         }
+        System.out.println("=================================================");
+        for (String arrayGenreId5 : provider.getResultIssue8()) {
+            System.out.println(arrayGenreId5);
+        }
     }
 }
