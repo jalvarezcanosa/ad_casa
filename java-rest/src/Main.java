@@ -5,12 +5,16 @@ public class Main {
             System.out.println(lineOfMyArray);
         }
         System.out.println("=================================================");
-        for (String arrayfrom1990 : provider.getColumnUsingWhere()) {
-            System.out.println(arrayfrom1990);
+        for (String arrayFrom1990 : provider.getColumnUsingWhere()) {
+            System.out.println(arrayFrom1990);
         }
         System.out.println("=================================================");
-        for (String arrayfromUSA : provider.getResultsIssue6()) {
-            System.out.println(arrayfromUSA);
+        for (String arrayFromUSA : provider.getResultsIssue6()) {
+            System.out.println(arrayFromUSA);
+        }
+        System.out.println("=================================================");
+        for (String arrayId5 : provider.getResultIssue7()) {
+            System.out.println(arrayId5);
         }
     }
 }

@@ -100,6 +100,27 @@ public class MoviesDataProvider {
 
         return finalResult;
     }
+
+    public ArrayList<String> getResultIssue7() {
+        ArrayList<String> finalResult = new ArrayList<>();
+        String connectionStr = "jdbc:sqlite:db/sqlite3/movies.db";
+
+        try{
+            Connection conn = DriverManager.getConnection(connectionStr);
+            Statement statement = conn.createStatement();
+            ResultSet result = statement.executeQuery("Select title from TMovies where id=5");
+
+            while(result.next()){
+                String columnValue = result.getString(1);
+                finalResult.add(columnValue);
+            }
+
+        }catch (SQLException e){
+            throw new RuntimeException();
+        }
+
+        return finalResult;
+    }
 }
 
 
