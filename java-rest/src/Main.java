@@ -28,5 +28,8 @@ public class Main {
         for (String lineOfMyArray : provider.getResultIssue10()) {
             System.out.println(lineOfMyArray);
         }
+        MoviesConnector moviesConnector = new MoviesConnector();
+        moviesConnector.insertExampleFilm();
+        moviesConnector.closeConnection();
     }
 }
