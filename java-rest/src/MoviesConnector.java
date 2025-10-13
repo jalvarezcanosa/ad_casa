@@ -1,3 +1,4 @@
+import javax.swing.plaf.nimbus.State;
 import java.sql.Connection;
 import java.sql.Driver;
 import java.sql.DriverManager;
@@ -88,6 +89,22 @@ public class MoviesConnector {
                 return false;
             }
 
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public boolean wipeFilm(int filmId) {
+        try{
+            Statement statement = this.connection.createStatement();
+            int affectedRows = statement.executeUpdate("DELETE from TMovies where id ="+ filmId);
+            statement.close();
+
+            if (affectedRows == 1){
+                return true;
+            }else{
+                return false;
+            }
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
