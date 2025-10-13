@@ -29,7 +29,8 @@ public class Main {
             System.out.println(lineOfMyArray);
         }
         MoviesConnector moviesConnector = new MoviesConnector();
-        moviesConnector.insertExampleFilm();
+        //moviesConnector.insertExampleFilm();
+        moviesConnector.addDrama("Una batalla tras otra", 2025, 168, "us", "Un ex revolucionario, tras años apartado de la lucha, se ve obligado a volver a la acción para enfrentar a viejos enemigos en un ambiente cargado de tensión política, racismo y violencia militar... Adaptación modernizada de la novela Vineland, de Thomas Pynchon (1990), sobre los movimientos radicales de los años sesenta.");
         moviesConnector.closeConnection();
     }
 }

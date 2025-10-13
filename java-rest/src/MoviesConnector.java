@@ -41,5 +41,20 @@ public class MoviesConnector {
             throw new RuntimeException(e);
         }
     }
+
+    public boolean addDrama(String title, int year, int duration, String countryCode, String synopsis) {
+        try{
+            Statement statement = this.connection.createStatement();
+            int affectedRows = statement.executeUpdate("Insert into TMovies (title, year, duration, countryIso3166, genre, synopsis) VALUES ('" + title + "', '"+ year + "', '"+ duration + "', '"+ countryCode + "', 'drama', '"+ synopsis + "')" );
+            statement.close();
+            if (affectedRows == 1) {
+                return true;
+            }else{
+                return false;
+            }
+        }catch (SQLException e){
+            throw new RuntimeException();
+        }
+    }
 }
 
