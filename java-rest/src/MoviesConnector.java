@@ -74,5 +74,23 @@ public class MoviesConnector {
             throw new RuntimeException(e);
         }
     }
+
+    public boolean setNewYearByFilmId(int newYear, int filmId) {
+        try{
+            Statement statement = this.connection.createStatement();
+            int affectedRows = statement.executeUpdate("UPDATE TMovies set year ="+ newYear + " where id =" +filmId );
+
+            statement.close();
+
+            if (affectedRows == 1){
+                return true;
+            }else{
+                return false;
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
 }
 
