@@ -56,5 +56,23 @@ public class MoviesConnector {
             throw new RuntimeException();
         }
     }
+
+    public boolean modifyDurationByFilmId(int newDuration, int filmId){
+        try{
+            Statement statement = this.connection.createStatement();
+            int affectedRows = statement.executeUpdate("UPDATE TMovies set duration ="+ newDuration + " where id =" +filmId );
+
+            statement.close();
+
+            if (affectedRows == 1){
+                return true;
+            }else{
+                return false;
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
 }
 
