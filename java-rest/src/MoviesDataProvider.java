@@ -101,8 +101,8 @@ public class MoviesDataProvider {
         return finalResult;
     }
 
-    public ArrayList<String> getResultIssue7() {
-        ArrayList<String> finalResult = new ArrayList<>();
+    public String getResultIssue7() {
+        String finalResult = null;
         String connectionStr = "jdbc:sqlite:db/sqlite3/movies.db";
 
         try{
@@ -110,9 +110,8 @@ public class MoviesDataProvider {
             Statement statement = conn.createStatement();
             ResultSet result = statement.executeQuery("Select title from TMovies where id=5");
 
-            while(result.next()){
-                String columnValue = result.getString(1);
-                finalResult.add(columnValue);
+            if(result.next()){
+                finalResult = result.getString(1);
             }
 
         }catch (SQLException e){
@@ -122,8 +121,8 @@ public class MoviesDataProvider {
         return finalResult;
     }
 
-    public ArrayList<String> getResultIssue8() {
-        ArrayList<String> finalResult = new ArrayList<>();
+    public String getResultIssue8() {
+        String finalResult = null;
         String connectionStr = "jdbc:sqlite:db/sqlite3/movies.db";
 
         try{
@@ -131,9 +130,8 @@ public class MoviesDataProvider {
             Statement statement = conn.createStatement();
             ResultSet result = statement.executeQuery("Select genre from TMovies where id=5");
 
-            while(result.next()){
-                String columnValue = result.getString(1);
-                finalResult.add(columnValue);
+            if(result.next()){
+                finalResult = result.getString(1);
             }
 
         }catch (SQLException e){
@@ -143,7 +141,7 @@ public class MoviesDataProvider {
         return finalResult;
     }
 
-    public ArrayList<String> getResultIssue9() {
+    public ArrayList<String> getResultsIssue9() {
         ArrayList<String> finalResult = new ArrayList<>();
         String connectionStr = "jdbc:sqlite:db/sqlite3/movies.db";
 
@@ -166,7 +164,7 @@ public class MoviesDataProvider {
         return finalResult;
     }
 
-    public ArrayList<String> getResultIssue10() {
+    public ArrayList<String> getResultsIssue10() {
         ArrayList<String> finalResult = new ArrayList<>();
         String connectionStr = "jdbc:sqlite:db/sqlite3/movies.db";
 
