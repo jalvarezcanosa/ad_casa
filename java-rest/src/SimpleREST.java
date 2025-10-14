@@ -16,6 +16,7 @@ public class SimpleREST {
             host.attach("/example4", JSONGetAnotherExample.class);
             host.attach("/company", JSONGetCompany.class);
             host.attach("/otherCompany", JSONGetOtherCompany.class);
+            host.attach("/creature", AnimalesFantasticos.class);
             this.component.start();
         } catch (Exception e) {
             throw new RuntimeException(e);

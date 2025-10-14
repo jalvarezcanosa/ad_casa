@@ -20,5 +20,5 @@ public class JSONGetOtherCompany extends ServerResource {
         StringRepresentation representation = new StringRepresentation(jsonString);
         representation.setMediaType(MediaType.APPLICATION_JSON);
         return representation;
-}
+    }
 }
