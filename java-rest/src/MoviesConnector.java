@@ -1,3 +1,8 @@
+import org.json.JSONArray;
+import org.restlet.data.MediaType;
+import org.restlet.representation.StringRepresentation;
+import org.restlet.resource.Get;
+
 import javax.swing.plaf.nimbus.State;
 import java.sql.Connection;
 import java.sql.Driver;
@@ -5,6 +10,7 @@ import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
 
 public class MoviesConnector {
     private Connection connection;
@@ -109,5 +115,33 @@ public class MoviesConnector {
             throw new RuntimeException(e);
         }
     }
+
+    public ArrayList<Movie> getAll() {
+        ArrayList<Movie> allMovies = new ArrayList<>();
+        try {
+            Statement statement = this.connection.createStatement();
+            String sql = "SELECT * FROM TMovies";
+            ResultSet result = statement.executeQuery(sql);
+            while(result.next()) {
+                int id = result.getInt(1);
+                String title = result.getString(2);
+                int year = result.getInt(3);
+                int duration = result.getInt(4);
+                String countryIso3166 = result.getString(5);
+                String genre = result.getString(6);
+                String synopsis = result.getString(7);
+                // Instanciamos una nueva Movie con los valores de la fila
+                Movie aMovie = new Movie(id, title, year, duration, countryIso3166, genre, synopsis);
+                allMovies.add(aMovie);
+            }
+            statement.close();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return allMovies;
+    }
+
+
+
 }
 

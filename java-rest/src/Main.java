@@ -35,7 +35,7 @@ public class Main {
         moviesConnector.setNewYearByFilmId(2026, 9);
         moviesConnector.wipeFilm(12);
         moviesConnector.closeConnection();
-        SimpleREST myServer = new SimpleREST();
-        myServer.runServer();
+        MoviesREST server = new MoviesREST();
+        server.runServer();
     }
 }
