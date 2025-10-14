@@ -1,6 +1,7 @@
 import org.restlet.data.MediaType;
 import org.restlet.representation.StringRepresentation;
 import org.restlet.resource.Get;
+import org.restlet.resource.ResourceException;
 import org.restlet.resource.ServerResource;
 
 public class GetMovieByID extends ServerResource {
@@ -10,6 +11,9 @@ public class GetMovieByID extends ServerResource {
         Integer movieInt = Integer.parseInt(movieID);
         MoviesConnector connector = new MoviesConnector();
         Movie movie = connector.retrieveByID(movieInt);
+        if (movie == null) {
+            throw new ResourceException(404, "Film not found");
+        }
         System.out.println("El ID de película visitado es: " + movieInt);
         connector.closeConnection();
         String jsonString = movie.toJSONObject().toString();
