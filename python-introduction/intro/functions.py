@@ -18,3 +18,6 @@ def lucky_number():
 def long_print():
     print("""- ¿En qué se parecen Batman y un ordenador Microsoft?
 - En que ambos luchan contra el pingüino""")
+
+def get_color():
+    return "Verde"
