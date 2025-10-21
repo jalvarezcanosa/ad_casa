@@ -14,3 +14,7 @@ def brief_print():
 def lucky_number():
     number = 99
     return number
+
+def long_print():
+    print("""- ¿En qué se parecen Batman y un ordenador Microsoft?
+- En que ambos luchan contra el pingüino""")
