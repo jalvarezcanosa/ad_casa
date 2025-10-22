@@ -10,7 +10,15 @@ def simple_for_with_step():
     for i in range(93, 136, 3):
         print(i)
 
+def parity(bigger_than, smaller_than):
+    for i in range(bigger_than, smaller_than):
+        if i % 2 == 0:
+            print(i, "es par")
+        else:
+            print(i, "es impar")
+
 if __name__ == "__main__":
     simple_for()
     simple_for_with_begin()
     simple_for_with_step()
+    parity(12, 26)
