@@ -8,6 +8,8 @@ c) Universidad de Oxford
 """
     print(question)
     choice = input("Escoge tu respuesta (a, b ó c): ")
+    while choice != 'a' and choice != 'b' and choice != 'c':
+        choice = input("¿Serías tan amable de escoger una respuesta válida (a, b ó c)?: ")
     if choice == 'b':
         print("¡ENHORABUENA! ¡HAS ACERTADO! Ganaste 129 puntos")
     else:
