@@ -4,7 +4,16 @@ def dental_insurance_cost(company_name):
     else:
         return 30
 
+def show_annual_cost(a_company):
+    cost = dental_insurance_cost(a_company)
+    annual_cost = int(cost) * 12
+    print("Si contratas la compañía " + a_company + ", el coste anual será " + str(annual_cost) + " euros")
+
+
 if __name__ == '__main__':
     company = "No más endodoncias S.L."
     cost = dental_insurance_cost(company)
     print("Tu seguro dental con la compañía " + company + " cuesta " + str(cost) + " euros al mes")
+
+    show_annual_cost("Dientes Baratos S.L.")
+    show_annual_cost("Ratoncito Pérez S.L.")
