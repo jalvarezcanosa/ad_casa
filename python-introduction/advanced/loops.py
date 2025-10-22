@@ -17,8 +17,14 @@ def parity(bigger_than, smaller_than):
         else:
             print(i, "es impar")
 
+def show_multiples():
+    for i in range(23, 62):
+        if i % 5 == 0:
+            print(i)
+
 if __name__ == "__main__":
     simple_for()
     simple_for_with_begin()
     simple_for_with_step()
     parity(12, 26)
+    show_multiples()
