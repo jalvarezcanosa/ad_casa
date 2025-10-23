@@ -5,7 +5,7 @@ if __name__ == "__main__":
     nota_teoria = 4
 
     print("La nota de prácticas es:" , nota_practica)
-    print("La nota de teoria es:" , nota_teoria)
+    print("La nota de teoría es:" , nota_teoria)
 
     evaluacion_final = sum_two_values(nota_practica, nota_teoria)
 

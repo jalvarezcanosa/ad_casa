@@ -11,7 +11,7 @@ def simple_for_with_step():
         print(i)
 
 def parity(bigger_than, smaller_than):
-    for i in range(bigger_than, smaller_than):
+    for i in range(bigger_than + 1, smaller_than):
         if i % 2 == 0:
             print(i, "es par")
         else:
