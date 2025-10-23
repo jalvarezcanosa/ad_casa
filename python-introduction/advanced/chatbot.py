@@ -1,5 +1,6 @@
 class ChatBot:
     def __init__(self):
+        self.name = "Gaia"
         print("ChatBot creado")
 
     def test_hello(self):
