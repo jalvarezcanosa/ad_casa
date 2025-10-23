@@ -16,10 +16,11 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from webservice01app import views
+from webservice01app import views, endpoints
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('example', views.my_first_view),
-    path('emperors', views.emperors)
+    path('emperors', views.emperors),
+    path('api/v1/example', endpoints.my_first_endpoint),
 ]
