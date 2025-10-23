@@ -22,9 +22,17 @@ def show_multiples():
         if i % 5 == 0:
             print(i)
 
+def look_for_dino(dino):
+    dinosaurios = ["Triceratops", "Tiranosaurio", "Diplodocus", "Pterodáctilo", "Velocirraptor"]
+    for dinosaurio in dinosaurios:
+        if dinosaurio == dino:
+            return True
+    return False
+
 if __name__ == "__main__":
     simple_for()
     simple_for_with_begin()
     simple_for_with_step()
     parity(12, 26)
     show_multiples()
+    look_for_dino("Triceratops")
