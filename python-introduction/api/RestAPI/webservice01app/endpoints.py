@@ -13,3 +13,11 @@ def my_not_found_endpoint(request):
     }
     return JsonResponse(json_dictionary, status=404)
 
+def my_list_endpoint(request):
+    animals = [
+        "Focha común (Fulica atra)",
+        "Fartet (Aphanius iberus)",
+        "Samaruc (Valencia hispanica)"
+    ]
+    return JsonResponse(animals, safe=False)
+

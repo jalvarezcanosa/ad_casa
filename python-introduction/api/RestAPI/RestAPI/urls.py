@@ -24,4 +24,5 @@ urlpatterns = [
     path('emperors', views.emperors),
     path('api/v1/example', endpoints.my_first_endpoint),
     path('api/v1/not_found_example', endpoints.my_not_found_endpoint),
+    path("api/v1/animals", endpoints.my_list_endpoint)
 ]
