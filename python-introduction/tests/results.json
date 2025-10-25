@@ -1,0 +1,9 @@
+{
+    "commit_info": "ae8dd33265b9af834cf6cfd89d97e96cf1f03e06",
+    "tests_ejecutados": 56,
+    "tests_exitosos": 55,
+    "tests_fallidos": [
+        "test_method_two_params_exists_and_is_invoked_in_run_example (test_024methods_with_parameters.ChatBotExampleMethodsTestCase.test_method_two_params_exists_and_is_invoked_in_run_example)"
+    ],
+    "errores": []
+}
