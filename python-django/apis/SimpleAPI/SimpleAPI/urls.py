@@ -22,4 +22,5 @@ from simplerest01app import endpoints
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('health', endpoints.health_check),
+    path('multiplication_table_six', endpoints.table_of_six),
 ]
