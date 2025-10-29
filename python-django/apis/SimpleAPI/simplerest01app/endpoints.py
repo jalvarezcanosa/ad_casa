@@ -71,3 +71,9 @@ def multiplication_table(request, number):
     else:
         error_response = {"error": "Number invalid. Only one to ten are supported"}
         return JsonResponse(error_response, status=404)
+
+def multiply_number_improved(request, number):
+    result = []
+    for i in range(1, 11):
+        result.append(number * i)
+    return JsonResponse(result, safe=False)
