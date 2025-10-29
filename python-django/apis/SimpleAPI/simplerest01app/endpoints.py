@@ -12,3 +12,62 @@ def table_of_six(request):
             http_response.append(i)
 
     return JsonResponse(http_response, safe=False)
+
+def multiplication_table(request, number):
+    http_response = []
+
+    print("El usuario ha visitado la tabla del " + number)
+
+    if number == "one":
+        for i in range(1,10 + 1):
+            if i % 1 == 0:
+                http_response.append(i)
+        return JsonResponse(http_response, safe=False)
+    elif number == "two":
+        for i in range(2, 20 + 1):
+            if i % 2 == 0:
+                http_response.append(i)
+        return JsonResponse(http_response, safe=False)
+    elif number == "three":
+        for i in range(3, 30 + 1):
+            if i % 3 == 0:
+                http_response.append(i)
+        return JsonResponse(http_response, safe=False)
+    elif number == "four":
+        for i in range(4, 40 + 1):
+            if i % 4 == 0:
+                http_response.append(i)
+        return JsonResponse(http_response, safe=False)
+    elif number == "five":
+        for i in range(5, 50 + 1):
+            if i % 5 == 0:
+                http_response.append(i)
+        return JsonResponse(http_response, safe=False)
+    elif number == "six":
+        for i in range(6, 60 + 1):
+            if i % 6 == 0:
+                http_response.append(i)
+        return JsonResponse(http_response, safe=False)
+    elif number == "seven":
+        for i in range(7, 70 + 1):
+            if i % 7 == 0:
+                http_response.append(i)
+        return JsonResponse(http_response, safe=False)
+    elif number == "eight":
+        for i in range(8, 80 + 1):
+            if i % 8 == 0:
+                http_response.append(i)
+        return JsonResponse(http_response, safe=False)
+    elif number == "nine":
+        for i in range(9, 90 + 1):
+            if i % 1 == 0:
+                http_response.append(i)
+        return JsonResponse(http_response, safe=False)
+    elif number == "ten":
+        for i in range(10, 100 + 1):
+            if i % 10 == 0:
+                http_response.append(i)
+        return JsonResponse(http_response, safe=False)
+    else:
+        error_response = {"error": "Number invalid. Only one to ten are supported"}
+        return JsonResponse(error_response, status=404)

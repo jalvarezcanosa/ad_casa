@@ -23,4 +23,5 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('health', endpoints.health_check),
     path('multiplication_table_six', endpoints.table_of_six),
+    path('multiplication/<number>', endpoints.multiplication_table),
 ]
