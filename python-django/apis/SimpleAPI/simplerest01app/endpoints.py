@@ -77,3 +77,19 @@ def multiply_number_improved(request, number):
     for i in range(1, 11):
         result.append(number * i)
     return JsonResponse(result, safe=False)
+
+def multiplication_table_query_param(request):
+    number = request.GET.get("j", None)
+
+    try:
+        number_int = int(number)
+    except ValueError:
+        return JsonResponse({"error": "Parameter 'j' must be a number"}, status=400)
+
+    if number is not None:
+        result = []
+        for i in range(1, 11):
+            result.append(number_int * i)
+        return JsonResponse(result, safe=False)
+    else:
+        return JsonResponse({"error": "Missing 'j' parameter"}, status=400)
