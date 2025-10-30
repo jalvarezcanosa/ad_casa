@@ -1,3 +1,5 @@
+import datetime
+
 from django.http import JsonResponse
 
 def health_check(request):
@@ -107,3 +109,21 @@ def is_prime_number(request, number):
         if number % i == 0:
             return JsonResponse({"is_prime": "False"})
     return JsonResponse({"is_prime": "True"})
+
+def years_since(request):
+    year = request.GET.get("k", None)
+    current_year = datetime.datetime.now().year
+
+    if year is None:
+        return JsonResponse({"error": "Missing required 'k' parameter"}, status=400)
+
+    try:
+        year_int = int(year)
+    except ValueError:
+        return JsonResponse({"error": "Parameter must be a valid number"})
+
+    if year_int > current_year:
+        return JsonResponse({"error": "Years in the future are invalid"}, status=400)
+
+    N =  current_year - year_int
+    return JsonResponse({"years": N})
