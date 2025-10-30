@@ -1,6 +1,8 @@
 import datetime
 
 from django.http import JsonResponse
+from django.views.decorators.csrf import csrf_exempt
+
 
 def health_check(request):
     http_response = {"is_up": True}
@@ -127,3 +129,9 @@ def years_since(request):
 
     N =  current_year - year_int
     return JsonResponse({"years": N})
+
+@csrf_exempt
+def resource_example(request, number):
+    if request.method == 'POST':
+        return JsonResponse({"message": "You have sent a POST to the resource " + str(number)})
+    return JsonResponse({"error": "HTTP method not supported"})
