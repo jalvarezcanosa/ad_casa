@@ -26,4 +26,5 @@ urlpatterns = [
     path('multiplication/<number>', endpoints.multiplication_table),
     path('v2/multiplication/<int:number>', endpoints.multiply_number_improved),
     path('v3/multiplication', endpoints.multiplication_table_query_param),
+    path('prime/<int:number>', endpoints.is_prime_number),
 ]

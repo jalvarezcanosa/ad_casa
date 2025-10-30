@@ -93,3 +93,17 @@ def multiplication_table_query_param(request):
         return JsonResponse(result, safe=False)
     else:
         return JsonResponse({"error": "Missing 'j' parameter"}, status=400)
+
+def is_prime_number(request, number):
+    if number == 0:
+        return JsonResponse({"error": "Parameter must be a number greater than 0"}, status=400)
+    elif number < 2:
+        return JsonResponse({"is_prime": "False"})
+    elif number == 2:
+        return JsonResponse({"is_prime": "True"})
+    elif number % 2 == 0:
+        return JsonResponse({"is_prime": "False"})
+    for i in range(3, int(number ** 0.5) + 1, 2):
+        if number % i == 0:
+            return JsonResponse({"is_prime": "False"})
+    return JsonResponse({"is_prime": "True"})
