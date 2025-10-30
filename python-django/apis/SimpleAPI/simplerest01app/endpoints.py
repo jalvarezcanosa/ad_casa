@@ -1,4 +1,5 @@
 import datetime
+import json
 
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
@@ -134,5 +135,11 @@ def years_since(request):
 def resource_example(request, number):
     if request.method != 'POST':
         return JsonResponse({"error": "HTTP method not supported"}, status=405)
-    return JsonResponse({"message": "You have sent a POST to the resource " + str(number)})
+    if len(request.body) == 0:
+        return JsonResponse({"message": "You have sent a POST to the resource " + str(number)})
+
+    http_body = json.loads(request.body)
+    client_mood = http_body.get("mood", "No mood")
+    return JsonResponse(
+        {"message": "You have sent a POST to the resource " + str(number) + " and your mood is " + client_mood})
 
