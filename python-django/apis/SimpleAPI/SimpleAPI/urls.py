@@ -29,4 +29,5 @@ urlpatterns = [
     path('prime/<int:number>', endpoints.is_prime_number),
     path('years_since', endpoints.years_since),
     path('resource/<int:number>', endpoints.resource_example),
+    path('preferred_animal', endpoints.preferred_animal)
 ]

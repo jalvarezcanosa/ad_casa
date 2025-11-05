@@ -143,3 +143,21 @@ def resource_example(request, number):
     return JsonResponse(
         {"message": "You have sent a POST to the resource " + str(number) + " and your mood is " + client_mood})
 
+@csrf_exempt
+def preferred_animal(request):
+    if request.method != 'POST':
+        return JsonResponse({"error": "HTTP method not supported"}, status=405)
+    if len(request.body) == 0:
+        return JsonResponse({"message": "The body must have something"}, status=400)
+
+    http_body = json.loads(request.body)
+
+    if "name" not in http_body:
+        return JsonResponse({"error": 'JSON no es válido (no contiene la clave "name")'}, status=400)
+
+    name_animal = http_body.get("name", "No animal")
+
+    if name_animal == "Cat":
+        return JsonResponse({"message": "That is nice! Seven lives will make it"})
+
+    return JsonResponse({"message": "Alright! Have a nice day"})
