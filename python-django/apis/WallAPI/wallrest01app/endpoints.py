@@ -23,6 +23,5 @@ def all_entries(request):
         new_entry = Entry(title=entry_title, content=entry_content)
         new_entry.save()
         return JsonResponse({"it_was_ok": True}, status=201)
-
     else:
         return JsonResponse({"error": "HTTP method not supported"}, status=405)
