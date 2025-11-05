@@ -3,7 +3,8 @@ import json
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 
-from wallrest01app.models import Entry
+from wallrest01app.models import Entry, Comment
+
 
 @csrf_exempt
 def all_entries(request):
@@ -23,6 +24,15 @@ def all_entries(request):
         new_entry = Entry(title=entry_title, content=entry_content)
         new_entry.save()
         return JsonResponse({"it_was_ok": True}, status=201)
-
     else:
         return JsonResponse({"error": "HTTP method not supported"}, status=405)
+
+def entry_comments(request, path_param_id):
+    if request.method != "GET":
+        return JsonResponse({"error": "HTTP method not supported"}, status=405)
+    comments = Comment.objects.filter(entry=path_param_id)
+    json_response = []
+    for row in comments:
+        json_response.append(row.to_json())
+    return JsonResponse(json_response, safe=False)
+
