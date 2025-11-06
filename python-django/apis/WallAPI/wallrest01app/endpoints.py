@@ -10,7 +10,7 @@ from wallrest01app.models import Entry, Comment
 def all_entries(request):
     if request.method == "GET":
         json_response = []
-        all_rows = Entry.objects.all()
+        all_rows = Entry.objects.order_by("-publication_date")
         for row in all_rows:
             json_response.append(row.to_json())
         return JsonResponse(json_response, safe=False)
