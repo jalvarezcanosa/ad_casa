@@ -27,18 +27,30 @@ def all_entries(request):
     else:
         return JsonResponse({"error": "HTTP method not supported"}, status=405)
 
+@csrf_exempt
 def entry_comments(request, path_param_id):
-    if request.method != "GET":
+    if request.method == "GET":
+        try:
+            entry = Entry.objects.get(id=path_param_id)
+        except Entry.DoesNotExist:
+            return JsonResponse({"error": "Entry not found"}, status=404)
+
+        comments = entry.comment_set.all()
+
+        json_response = []
+        for row in comments:
+            json_response.append(row.to_json())
+        return JsonResponse(json_response, safe=False)
+    elif request.method == "POST":
+        client_json = json.loads(request.body)
+        client_content = client_json.get("new_content", None)
+        if client_content is None:
+            return JsonResponse({"error": "Missing new_content"}, status=400)
+        new_comment = Comment(content=client_content, entry_id=path_param_id)
+        new_comment.save()
+        return JsonResponse({"new_comment_added": True}, status=201)
+    else:
         return JsonResponse({"error": "HTTP method not supported"}, status=405)
-    try:
-        entry = Entry.objects.get(id=path_param_id)
-    except Entry.DoesNotExist:
-        return JsonResponse({"error": "Entry not found"}, status=404)
 
-    comments = entry.comment_set.all()
 
-    json_response = []
-    for row in comments:
-        json_response.append(row.to_json())
-    return JsonResponse(json_response, safe=False)
 
