@@ -1,0 +1,18 @@
+from django.db import models
+
+# Create your models here.
+class Dashboard(models.Model):
+    title = models.CharField(max_length=140)
+    summary = models.CharField(max_length=2000)
+
+class Question(models.Model):
+    dashboard = models.ForeignKey(Dashboard, on_delete=models.CASCADE)
+    title = models.CharField(max_length=140)
+    summary = models.CharField(max_length=2000)
+    publication_date = models.DateTimeField(auto_now=True)
+
+class Answer(models.Model):
+    question = models.ForeignKey(Question, on_delete=models.CASCADE)
+    content = models.CharField(max_length=2000)
+    publication_date = models.DateTimeField(auto_now=True)
+
