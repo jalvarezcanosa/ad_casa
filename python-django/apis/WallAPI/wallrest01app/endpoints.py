@@ -30,7 +30,13 @@ def all_entries(request):
 def entry_comments(request, path_param_id):
     if request.method != "GET":
         return JsonResponse({"error": "HTTP method not supported"}, status=405)
-    comments = Comment.objects.filter(entry=path_param_id)
+    try:
+        entry = Entry.objects.get(id=path_param_id)
+    except Entry.DoesNotExist:
+        return JsonResponse({"error": "Entry not found"}, status=404)
+
+    comments = entry.comment_set.all()
+
     json_response = []
     for row in comments:
         json_response.append(row.to_json())

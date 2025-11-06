@@ -17,6 +17,7 @@ class Entry(models.Model):
 class Comment(models.Model): # Nuevo modelo
     content = models.CharField(max_length=1400)
     entry = models.ForeignKey(Entry, on_delete=models.CASCADE)
+
     def to_json(self):
         return {
             "user_data": self.content,
