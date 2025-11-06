@@ -16,7 +16,9 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from dashboard01app import endpoints
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('api/v1/dashboards', endpoints.all_dashboards),
 ]
