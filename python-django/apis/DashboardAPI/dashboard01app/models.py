@@ -19,6 +19,14 @@ class Question(models.Model):
     summary = models.CharField(max_length=2000)
     publication_date = models.DateTimeField(auto_now=True)
 
+    def to_json(self):
+        return {
+            "id": self.id,
+            "title": self.title,
+            "summary": self.summary,
+            "publication_date": self.publication_date
+        }
+
 class Answer(models.Model):
     question = models.ForeignKey(Question, on_delete=models.CASCADE)
     content = models.CharField(max_length=2000)
