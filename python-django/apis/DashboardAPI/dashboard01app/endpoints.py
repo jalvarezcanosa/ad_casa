@@ -3,7 +3,7 @@ import json
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 
-from .models import Dashboard, Question
+from .models import Dashboard, Question, Answer
 
 
 def all_dashboards(request):
@@ -52,5 +52,15 @@ def questions_from_dashboard(request, path_param_id):
         new_question = Question(title=client_title, summary=client_summary, dashboard_id=path_param_id)
         new_question.save()
         return JsonResponse({"success": True}, status=201)
+    else:
+        return JsonResponse({"error": "HTTP method not supported"}, status=405)
+
+def answer_from_question(request, question_id):
+    if request.method == "GET":
+        json_response = []
+        answer = Answer.objects.filter(question_id=question_id).order_by("-publication_date")
+        for row in answer:
+            json_response.append(row.to_json())
+        return JsonResponse(json_response, safe=False)
     else:
         return JsonResponse({"error": "HTTP method not supported"}, status=405)

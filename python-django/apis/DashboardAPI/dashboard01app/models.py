@@ -32,3 +32,8 @@ class Answer(models.Model):
     content = models.CharField(max_length=2000)
     publication_date = models.DateTimeField(auto_now=True)
 
+    def to_json(self):
+        return{
+            "summary": self.content,
+            "publication_date": self.publication_date
+        }
