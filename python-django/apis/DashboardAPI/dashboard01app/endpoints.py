@@ -55,6 +55,7 @@ def questions_from_dashboard(request, path_param_id):
     else:
         return JsonResponse({"error": "HTTP method not supported"}, status=405)
 
+@csrf_exempt
 def answer_from_question(request, question_id):
     if request.method == "GET":
         json_response = []
@@ -62,5 +63,14 @@ def answer_from_question(request, question_id):
         for row in answer:
             json_response.append(row.to_json())
         return JsonResponse(json_response, safe=False)
+    elif request.method == "POST":
+        client_json = json.loads(request.body)
+        client_summary = client_json.get("summary", None)
+
+        if client_summary is None:
+            return JsonResponse({"error": "the client request is missing the required parameters in the body"}, status=400)
+        new_answer = Answer(content=client_summary, question_id=question_id)
+        new_answer.save()
+        return JsonResponse({"message": "The answer was created correctly"}, status=201)
     else:
         return JsonResponse({"error": "HTTP method not supported"}, status=405)
