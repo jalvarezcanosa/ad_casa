@@ -86,12 +86,11 @@ def multiply_number_improved(request, number):
 def multiplication_table_query_param(request):
     number = request.GET.get("j", None)
 
-    try:
-        number_int = int(number)
-    except ValueError:
-        return JsonResponse({"error": "Parameter 'j' must be a number"}, status=400)
-
     if number is not None:
+        try:
+            number_int = int(number)
+        except ValueError:
+            return JsonResponse({"error": "Parameter 'j' must be a number"}, status=400)
         result = []
         for i in range(1, 11):
             result.append(number_int * i)
@@ -102,16 +101,16 @@ def multiplication_table_query_param(request):
 def is_prime_number(request, number):
     if number == 0:
         return JsonResponse({"error": "Parameter must be a number greater than 0"}, status=400)
-    elif number < 2:
-        return JsonResponse({"is_prime": "False"})
+    elif number == 1:
+        return JsonResponse({"is_prime": True})
     elif number == 2:
-        return JsonResponse({"is_prime": "True"})
+        return JsonResponse({"is_prime": True})
     elif number % 2 == 0:
-        return JsonResponse({"is_prime": "False"})
+        return JsonResponse({"is_prime": False})
     for i in range(3, int(number ** 0.5) + 1, 2):
         if number % i == 0:
-            return JsonResponse({"is_prime": "False"})
-    return JsonResponse({"is_prime": "True"})
+            return JsonResponse({"is_prime": False})
+    return JsonResponse({"is_prime": True})
 
 def years_since(request):
     year = request.GET.get("k", None)
@@ -123,7 +122,7 @@ def years_since(request):
     try:
         year_int = int(year)
     except ValueError:
-        return JsonResponse({"error": "Parameter must be a valid number"})
+        return JsonResponse({"error": "Parameter must be a valid number"}, status = 400)
 
     if year_int > current_year:
         return JsonResponse({"error": "Years in the future are invalid"}, status=400)
