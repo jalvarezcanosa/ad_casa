@@ -17,6 +17,9 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 
+from idearest01app import endpoints
+
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('v1/health', endpoints.health_check),
 ]

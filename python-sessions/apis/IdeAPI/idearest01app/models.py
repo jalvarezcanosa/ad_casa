@@ -1,0 +1,6 @@
+from django.db import models
+
+class CustomUser(models.Model):
+    email = models.CharField(max_length=280, unique=True)
+    username = models.CharField(max_length=220)
+    encrypted_password = models.CharField(max_length=120)

@@ -20,7 +20,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-0t4_c!-(j9kmz4i1@jh(py_)@3_md0r4ee)#q&#26$8l+qvo(o'
+SECRET_KEY = 'django-insecure-#fpsbs6gm1@%&j*z!i#$!)75jc7mmcz4*%efe5zuufr+2jtwo8'
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -31,6 +31,7 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    'idearest01app.apps.Idearest01AppConfig',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
