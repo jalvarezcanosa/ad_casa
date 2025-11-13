@@ -22,4 +22,5 @@ from idearest01app import endpoints
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('v1/health', endpoints.health_check),
+    path('v1/users', endpoints.users),
 ]
