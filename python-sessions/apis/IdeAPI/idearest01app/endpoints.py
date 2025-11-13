@@ -1,10 +1,11 @@
 import json
+import secrets
 
 import bcrypt
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 
-from idearest01app.models import CustomUser
+from idearest01app.models import CustomUser, UserSession
 
 
 def health_check(request):
@@ -35,4 +36,27 @@ def users(request):
     user_object = CustomUser(email=json_email, username=json_username, encrypted_password=salted_and_hashed_pass)
     user_object.save()
     return JsonResponse({"is_created": True}, status=201)  # Devolvemos al cliente un 201 Created
+
+@csrf_exempt
+def sessions(request):
+    if request.method != 'POST':
+        return JsonResponse({'error': 'HTTP method unsupported'}, status=405)
+    body_json = json.loads(request.body)
+    json_email = body_json['email']
+    json_password = body_json['user_password']
+
+    try:
+        db_user = CustomUser.objects.get(email=json_email)
+    except CustomUser.DoesNotExist:
+        pass
+
+    if bcrypt.checkpw(json_password.encode('utf8'), db_user.encrypted_password.encode('utf8')):
+        # json_password y db_user.encrypted_password coinciden
+        random_token = secrets.token_hex(10)
+        session = UserSession(person=db_user, token=random_token)
+        session.save()
+        return JsonResponse({"session_token": random_token}, status=201)
+    else:
+        pass
+
 
