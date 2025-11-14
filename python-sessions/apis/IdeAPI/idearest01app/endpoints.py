@@ -5,7 +5,7 @@ import bcrypt
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 
-from idearest01app.models import CustomUser, UserSession
+from idearest01app.models import CustomUser, UserSession, Category
 
 
 def health_check(request):
@@ -64,6 +64,15 @@ def sessions(request):
     else:
         return JsonResponse({"error": "Password not valid"}, status=401)
 
+def categories(request):
+    if request.method != 'GET':
+        return JsonResponse({'error': 'HTTP method unsupported'}, status=405)
+    else:
+        json_response = []
+        categories = Category.objects.all()
+        for category in categories:
+            json_response.append(category.__str__())
+        return JsonResponse({"categories": json_response}, status=200)
 
 
 
