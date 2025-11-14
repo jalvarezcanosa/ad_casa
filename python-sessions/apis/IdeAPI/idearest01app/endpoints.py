@@ -41,14 +41,19 @@ def users(request):
 def sessions(request):
     if request.method != 'POST':
         return JsonResponse({'error': 'HTTP method unsupported'}, status=405)
-    body_json = json.loads(request.body)
+
+    try:
+        body_json = json.loads(request.body)
+    except json.decoder.JSONDecodeError:
+        return JsonResponse({"error": "Missing parameter"}, status=400)
+
     json_email = body_json['email']
     json_password = body_json['user_password']
 
     try:
         db_user = CustomUser.objects.get(email=json_email)
     except CustomUser.DoesNotExist:
-        pass
+        return JsonResponse({"error": "User not found"}, status=404)
 
     if bcrypt.checkpw(json_password.encode('utf8'), db_user.encrypted_password.encode('utf8')):
         # json_password y db_user.encrypted_password coinciden
@@ -57,6 +62,8 @@ def sessions(request):
         session.save()
         return JsonResponse({"session_token": random_token}, status=201)
     else:
-        pass
+        return JsonResponse({"error": "Password not valid"}, status=401)
+
+
 
 
