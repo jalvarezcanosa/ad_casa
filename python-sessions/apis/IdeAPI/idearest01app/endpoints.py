@@ -5,7 +5,7 @@ import bcrypt
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 
-from idearest01app.models import CustomUser, UserSession, Category
+from idearest01app.models import CustomUser, UserSession, Category, Idea
 
 
 def health_check(request):
@@ -74,5 +74,44 @@ def categories(request):
             json_response.append(category.__str__())
         return JsonResponse({"categories": json_response}, status=200)
 
+@csrf_exempt
+def ideas(request, category_id):
+    if request.method == 'POST':
+        try:
+            category = Category.objects.get(id=category_id)
+            body_json = json.loads(request.body)
+            json_title = body_json['idea_name']
+            json_description = body_json['description']
+            idea = Idea()
+            # ¿De quién es la idea?
+            authenticated_user = __get_request_user(request)
+            if authenticated_user is None:
+                return JsonResponse({"error": "You did not provide a valid session token"}, status=401)
+            idea.user = authenticated_user
+            idea.title = json_title
+            idea.description = json_description
+            idea.category = category
+            idea.save()
+            return JsonResponse({"created": True}, status=201)
+        except KeyError:
+            return JsonResponse({"error": "Missing parameter in json request body"}, status=400)
+        except Category.DoesNotExist:
+            return JsonResponse({"error": "Category does not exist"}, status=404)
+
+    elif request.method == 'GET':
+        pass
+    else:
+        return JsonResponse({'error': 'HTTP method unsupported'}, status=405)
+
+
+def __get_request_user(request):
+    header_token = request.headers.get('Api-Session-Token', None)
+    if header_token is None:
+        return None
+    try:
+        db_session = UserSession.objects.get(token=header_token)
+        return db_session.person
+    except UserSession.DoesNotExist:
+        return None
 
 
