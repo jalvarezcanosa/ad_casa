@@ -5,7 +5,7 @@ import bcrypt
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 
-from idearest01app.models import CustomUser, UserSession, Category, Idea
+from idearest01app.models import CustomUser, UserSession, Category, Idea, Comment
 
 
 def health_check(request):
@@ -109,6 +109,31 @@ def ideas(request, category_id):
             return JsonResponse({"error": "La categoría identificada por " + str(category_id) +" no existe"}, status=404)
     else:
         return JsonResponse({'error': 'HTTP method unsupported'}, status=405)
+
+@csrf_exempt
+def comments(request, idea_id):
+    if request.method == 'POST':
+        try:
+            idea = Idea.objects.get(id=idea_id)
+            body_json = json.loads(request.body)
+            json_content = body_json['content']
+            comment = Comment()
+            authenticated_user = __get_request_user(request)
+            if authenticated_user is None:
+                return JsonResponse({"error": "You did not provide a valid session token"}, status=401)
+            comment.user = authenticated_user
+            comment.content = json_content
+            comment.idea = idea
+            comment.save()
+            return JsonResponse({"created": True}, status=201)
+        except KeyError:
+            return JsonResponse({"error": "La petición HTTP no se envió con el parámetro JSON requerido"}, status=400)
+        except Idea.DoesNotExist:
+            return JsonResponse({"La idea identificada por "+ str(idea_id) +" no existe"}, status=404)
+    else:
+        return JsonResponse({'error': 'HTTP method unsupported'}, status=405)
+
+
 
 
 def __get_request_user(request):
