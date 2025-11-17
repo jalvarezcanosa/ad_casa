@@ -21,6 +21,15 @@ class Idea(models.Model):
     user = models.ForeignKey(CustomUser, on_delete=models.CASCADE)
     category = models.ForeignKey(Category, on_delete=models.CASCADE)
 
+    def to_json(self):
+        return {
+            "id": self.id,
+            "author_id": self.user.id,
+            "idea_name": self.title,
+            "description": self.description,
+        }
+
+
 class Comment(models.Model):
     content = models.CharField(max_length=1300)
     user = models.ForeignKey(CustomUser, on_delete=models.CASCADE)

@@ -99,7 +99,14 @@ def ideas(request, category_id):
             return JsonResponse({"error": "Category does not exist"}, status=404)
 
     elif request.method == 'GET':
-        pass
+        try:
+            json_response = []
+            ideas = Idea.objects.filter(category_id=category_id)
+            for idea in ideas:
+                json_response.append(idea.to_json())
+            return JsonResponse({"ideas": json_response}, status=200)
+        except Category.DoesNotExist:
+            return JsonResponse({"error": "La categoría identificada por " + str(category_id) +" no existe"}, status=404)
     else:
         return JsonResponse({'error': 'HTTP method unsupported'}, status=405)
 
