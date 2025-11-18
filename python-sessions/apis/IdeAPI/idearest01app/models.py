@@ -35,3 +35,9 @@ class Comment(models.Model):
     user = models.ForeignKey(CustomUser, on_delete=models.CASCADE)
     idea = models.ForeignKey(Idea, on_delete=models.CASCADE)
 
+    def to_json(self):
+        return {
+            "id": self.id,
+            "author_id": self.user.id,
+            "content": self.content,
+        }

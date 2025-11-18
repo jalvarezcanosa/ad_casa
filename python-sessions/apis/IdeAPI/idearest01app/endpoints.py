@@ -130,10 +130,18 @@ def comments(request, idea_id):
             return JsonResponse({"error": "La petición HTTP no se envió con el parámetro JSON requerido"}, status=400)
         except Idea.DoesNotExist:
             return JsonResponse({"La idea identificada por "+ str(idea_id) +" no existe"}, status=404)
+
+    if request.method == 'GET':
+        try:
+            json_response = []
+            comments = Comment.objects.filter(idea_id=idea_id)
+            for comment in comments:
+                json_response.append(comment.to_json())
+            return JsonResponse({"comments": json_response}, status=200)
+        except Idea.DoesNotExist:
+            return JsonResponse({"La idea identificada por " + str(idea_id) + " no existe"}, status=404)
     else:
         return JsonResponse({'error': 'HTTP method unsupported'}, status=405)
-
-
 
 
 def __get_request_user(request):
