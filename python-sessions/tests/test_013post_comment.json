@@ -1,0 +1,37 @@
+[
+{
+ "model": "idearest01app.category",
+ "pk": 1,
+ "fields": {
+  "title": "Cat1"
+ }
+},
+{
+ "model": "idearest01app.customuser",
+ "pk": 1,
+ "fields": {
+  "email": "test_1763725687.8515356@test.co.uk",
+  "username": "Test User",
+  "encrypted_password": "$2b$12$Re22Ht4N5pZxrLGEgZcy..ZmrycSInMpWE.Lk6BYcYyw7OufwzvBS"
+ }
+},
+{
+ "model": "idearest01app.usersession",
+ "pk": 1,
+ "fields": {
+  "person": 1,
+  "token": "9859f9767cc9f66b6a77"
+ }
+},
+{
+ "model": "idearest01app.idea",
+ "pk": 1,
+ "fields": {
+  "title": "Idea1",
+  "description": "Description1",
+  "user": 1,
+  "category": 1
+ }
+}
+]
+        
